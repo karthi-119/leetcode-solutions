@@ -1,17 +1,16 @@
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        int res1=0;
-        int res2=0;
+        HashMap<Integer,Integer> map=new HashMap<>();
         for(int i=0;i<nums.length;i++){
-            for(int j=i+1;j<nums.length;j++){
-                if(nums[i]+nums[j]==target){
-                    res1=i;
-                    res2=j;
-                    break;
-                }
+            int x=target-nums[i];
+            if(map.containsKey(x)){
+                return new int[]{map.get(x),i};
+            }
+            else{
+                map.put(nums[i],i);
             }
         }
-        return new int[]{res1,res2};
+        return null;
     }
 
 }
